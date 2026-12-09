@@ -259,17 +259,6 @@ simulate_arrivals <- function(rates, start_time, end_time) {
   arrange(arrivals, arrival_time)
 }
 
-
-
-
-
-
-
-
-
-
-
-
 #' Distribute bikes
 #' 
 #' @description given data, fleet size, and preferred distribution, recommend 
@@ -317,8 +306,7 @@ dist_bikes <- function(data, fleet_size, dist_even) {
 #' 1. `outcomes`- contains inventory counts at each station for each trip
 #' 2. `end_inv`- contains final inventory counts for each unique station
 #' 3. `total_fail` - contains count of trips and failed outcomes
-#' 4. `st_fail` - contains columns for the total number of trips initiated, 
-#' the number, proportion, and percent of dissatisfied customers PER STATION
+#' 4. `st_fail` - contains count of trips and failed outcomes per station
 
 est_bike_outcomes <- function(data, inv_count) {
   outcomes <- pivot_longer(data, cols = c(1:2), names_to = "start_or_end") %>% 
