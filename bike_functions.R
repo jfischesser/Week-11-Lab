@@ -336,7 +336,7 @@ est_bike_outcomes <- function(data, inv_count) {
   
   # total failed trips
   total_fail <- outcomes %>% group_by(start_or_end) %>% filter(start_or_end == "start") %>%
-    summarize(total_trips = n(), fail_n = sum(failed), prop_dis = sum(failed)/ n()) %>% 
+    summarize(total_trips = n(), fail_n = sum(failed), fail_prop = sum(failed)/ n()) %>% 
     select(-c("start_or_end"))
 
   # failed trips by station
